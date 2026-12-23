@@ -15,7 +15,7 @@ permissions:
 
 env:
   # The SimpleWAMP version that builds and tests the packages.
-  SIMPLEWAMP_REF: develop
+  SIMPLEWAMP_REF: v0.5.2
 
 jobs:
   build-and-test:
