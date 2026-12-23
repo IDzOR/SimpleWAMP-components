@@ -1,0 +1,84 @@
+name: Component packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish new packages after the test
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  # The SimpleWAMP version that builds and tests the packages.
+  SIMPLEWAMP_REF: feature/component-packages
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: IDzOR/SimpleWAMP
+          ref: ${{ env.SIMPLEWAMP_REF }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: component-repo
+          persist-credentials: false
+      - name: Build SimpleWAMP
+        id: package
+        uses: ./.github/actions/windows-package
+      - name: Build component packages
+        shell: pwsh
+        run: python build/build_components.py --config component-repo/packages.json --index component-repo/components.json --out ci-output/components
+      - name: Install all packages into SimpleWAMP and test every PHP
+        env:
+          PACKAGE_NAME: ${{ steps.package.outputs.name }}
+        shell: pwsh
+        run: ./tests/test_windows.ps1 -PackageZip "dist/$env:PACKAGE_NAME.zip" -WorkDirectory ci-output/scenarios -ComponentZips ci-output/components -OnlyComponents
+      - uses: actions/upload-artifact@v4
+        with:
+          name: components
+          path: ci-output/components
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    concurrency: publish
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: components
+          path: new
+      - name: Create releases for new packages and update components.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          new_ids=$(jq -r --slurpfile old components.json \
+            '.packages[].id | select(IN($old[0].packages[].id) | not)' new/components.json)
+          for id in $new_ids; do
+            hash=$(jq -r --arg id "$id" '.packages[] | select(.id == $id).sha256' new/components.json)
+            echo "$hash  new/$id.zip" | sha256sum --check
+            # A release that is not in components.json is left over from an interrupted run.
+            gh release delete "$id" --yes --cleanup-tag 2>/dev/null || true
+            gh release create "$id" "new/$id.zip" --target "$GITHUB_SHA" --title "$id" --notes-file "new/$id.md" --latest=false
+          done
+          cp new/components.json components.json
+          if ! git diff --quiet components.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -qm 'Update published components' components.json
+            git push
+          fi

@@ -1,0 +1,75 @@
+{
+  "download_url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download",
+  "packages": [
+    {
+      "component": "php",
+      "branch": "8.3",
+      "title": "PHP",
+      "eol": "2027-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "8.4",
+      "title": "PHP",
+      "eol": "2028-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "8.5",
+      "title": "PHP",
+      "eol": "2029-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "8.6",
+      "title": "PHP",
+      "eol": "2030-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "apache",
+      "branch": "2.4",
+      "title": "Apache HTTP Server",
+      "eol": null,
+      "requires": {
+        "simplewamp": ">=0.5.2"
+      }
+    },
+    {
+      "component": "mariadb",
+      "branch": "11.4",
+      "title": "MariaDB",
+      "eol": "2029-05-29",
+      "requires": {
+        "simplewamp": ">=0.5.2"
+      }
+    },
+    {
+      "component": "phpmyadmin",
+      "branch": "5.2",
+      "title": "phpMyAdmin",
+      "eol": null,
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "php": ">=7.2 <8.7",
+        "mariadb": ">=5.5"
+      }
+    }
+  ],
+  "revisions": {}
+}
