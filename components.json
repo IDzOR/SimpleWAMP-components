@@ -1,5 +1,141 @@
 {
   "schema": 1,
-  "packages": [],
-  "tested": []
+  "packages": [
+    {
+      "id": "php-8.3.38-1",
+      "component": "php",
+      "branch": "8.3",
+      "version": "8.3.38",
+      "revision": 1,
+      "eol": "2027-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4",
+        "vcruntime": ">=14.29"
+      },
+      "sha256": "a164f7a764acb7b44fcadc6e941019e90b35271462923001135951a3ad72ea7d",
+      "size": 16550485,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/php-8.3.38-1/php-8.3.38-1.zip"
+    },
+    {
+      "id": "php-8.4.29-1",
+      "component": "php",
+      "branch": "8.4",
+      "version": "8.4.29",
+      "revision": 1,
+      "eol": "2028-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4",
+        "vcruntime": ">=14.44"
+      },
+      "sha256": "fbbab0d618aefdc985b9ff8ddc0c66859619021d0e93b104680541d93ebd843f",
+      "size": 17516591,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/php-8.4.29-1/php-8.4.29-1.zip"
+    },
+    {
+      "id": "php-8.5.14-1",
+      "component": "php",
+      "branch": "8.5",
+      "version": "8.5.14",
+      "revision": 1,
+      "eol": "2029-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4",
+        "vcruntime": ">=14.44"
+      },
+      "sha256": "71d5d519893edb7e6378368084822730a07b929ed2a02e002a0c845d06891271",
+      "size": 18864739,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/php-8.5.14-1/php-8.5.14-1.zip"
+    },
+    {
+      "id": "php-8.6.1-1",
+      "component": "php",
+      "branch": "8.6",
+      "version": "8.6.1",
+      "revision": 1,
+      "eol": "2030-12-31",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "apache": "2.4",
+        "vcruntime": ">=14.52"
+      },
+      "sha256": "0cb96de47321c7a5ef9c3f1d639621f690499e510bf622131393f8a796670479",
+      "size": 20883468,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/php-8.6.1-1/php-8.6.1-1.zip"
+    },
+    {
+      "id": "apache-2.4.72-1",
+      "component": "apache",
+      "branch": "2.4",
+      "version": "2.4.72",
+      "revision": 1,
+      "eol": null,
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "vcruntime": ">=14.52"
+      },
+      "sha256": "2dd695a3b805c4c58a3a5caa55c3f0cb18249406c2589c63db3ca3aa45ff280b",
+      "size": 1447075,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/apache-2.4.72-1/apache-2.4.72-1.zip"
+    },
+    {
+      "id": "mariadb-11.4.14-1",
+      "component": "mariadb",
+      "branch": "11.4",
+      "version": "11.4.14",
+      "revision": 1,
+      "eol": "2029-05-29",
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "vcruntime": ">=14.44"
+      },
+      "sha256": "431928643ac96f616f068b803553e0fda9f0a37e802333e8f1f1bcfa530167e4",
+      "size": 9673956,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/mariadb-11.4.14-1/mariadb-11.4.14-1.zip"
+    },
+    {
+      "id": "phpmyadmin-5.2.3-1",
+      "component": "phpmyadmin",
+      "branch": "5.2",
+      "version": "5.2.3",
+      "revision": 1,
+      "eol": null,
+      "requires": {
+        "simplewamp": ">=0.5.2",
+        "php": ">=7.2 <8.7",
+        "mariadb": ">=5.5"
+      },
+      "sha256": "5347a2f35d0238f57dd1c5b08aa2eef4326a3b0b38cc8223e2863c6851aaf90d",
+      "size": 9091118,
+      "url": "https://github.com/IDzOR/SimpleWAMP-components/releases/download/phpmyadmin-5.2.3-1/phpmyadmin-5.2.3-1.zip"
+    }
+  ],
+  "tested": [
+    {
+      "php": "8.3.38-1",
+      "apache": "2.4.72-1",
+      "mariadb": "11.4.14-1",
+      "phpmyadmin": "5.2.3-1"
+    },
+    {
+      "php": "8.4.29-1",
+      "apache": "2.4.72-1",
+      "mariadb": "11.4.14-1",
+      "phpmyadmin": "5.2.3-1"
+    },
+    {
+      "php": "8.5.14-1",
+      "apache": "2.4.72-1",
+      "mariadb": "11.4.14-1",
+      "phpmyadmin": "5.2.3-1"
+    },
+    {
+      "php": "8.6.1-1",
+      "apache": "2.4.72-1",
+      "mariadb": "11.4.14-1",
+      "phpmyadmin": "5.2.3-1"
+    }
+  ]
 }
