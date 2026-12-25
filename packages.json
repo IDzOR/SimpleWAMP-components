@@ -3,6 +3,86 @@
   "packages": [
     {
       "component": "php",
+      "branch": "5.6",
+      "title": "PHP",
+      "eol": "2018-12-31",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "7.0",
+      "title": "PHP",
+      "eol": "2019-01-10",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "7.1",
+      "title": "PHP",
+      "eol": "2019-12-01",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "7.2",
+      "title": "PHP",
+      "eol": "2020-11-30",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "7.3",
+      "title": "PHP",
+      "eol": "2021-12-06",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "7.4",
+      "title": "PHP",
+      "eol": "2022-11-28",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "8.0",
+      "title": "PHP",
+      "eol": "2023-11-26",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
+      "branch": "8.1",
+      "title": "PHP",
+      "eol": "2025-12-31",
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "apache": "2.4"
+      }
+    },
+    {
+      "component": "php",
       "branch": "8.2",
       "title": "PHP",
       "eol": "2026-12-31",
@@ -79,7 +159,20 @@
         "php": ">=7.2 <8.7",
         "mariadb": ">=5.5"
       }
+    },
+    {
+      "component": "phpmyadmin",
+      "branch": "4.9",
+      "title": "phpMyAdmin",
+      "eol": null,
+      "requires": {
+        "simplewamp": ">=0.6.0",
+        "php": ">=5.5 <7.5",
+        "mariadb": ">=5.5"
+      }
     }
   ],
-  "revisions": {}
+  "revisions": {
+    "mariadb-11.4.14": 2
+  }
 }

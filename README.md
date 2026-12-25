@@ -2,12 +2,14 @@
 
 Separate Apache, PHP, MariaDB and phpMyAdmin packages for [SimpleWAMP](https://github.com/IDzOR/SimpleWAMP), a portable local WAMP environment for Windows. [Česky](README.cs.md)
 
-They require SimpleWAMP 0.5.2 or newer. Download the ZIP files from [Releases](https://github.com/IDzOR/SimpleWAMP-components/releases).
+They require SimpleWAMP 0.5.2 or newer; PHP 8.1 and older and phpMyAdmin 4.9 require 0.6.0. Download the ZIP files from [Releases](https://github.com/IDzOR/SimpleWAMP-components/releases).
 
 ## Install a component
 
+SimpleWAMP 0.6.0 and newer downloads PHP on its **PHP versions** page, no manual steps are needed. For the other components, or for an older SimpleWAMP:
+
 1. Stop both servers in SimpleWAMP.
-2. Delete the old component folder, for example `components/php`.
+2. Delete the old component folder, for example `components/apache2`.
 3. Extract the ZIP into the folder with `SimpleWAMP.exe`.
 4. Start the servers.
 
@@ -15,7 +17,11 @@ Sites, databases and settings are kept. Back up `data/mysql` before replacing Ma
 
 ## What is offered
 
-The newest version of each supported branch, listed in [`packages.json`](packages.json). The packages contain the same reduced set of files as SimpleWAMP itself and the Visual C++ runtime they need.
+The newest version of each supported branch, listed in [`packages.json`](packages.json).
+
+PHP 5.6 to 8.1 no longer receives security fixes and is offered only for testing old sites on your own computer. phpMyAdmin 4.9 is for PHP 5.6 to 7.1, which the current series does not support.
+
+The packages contain the same reduced set of files as SimpleWAMP itself and the Visual C++ runtime they need.
 
 ## Compatibility
 

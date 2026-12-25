@@ -15,12 +15,12 @@ permissions:
 
 env:
   # The SimpleWAMP version that builds and tests the packages.
-  SIMPLEWAMP_REF: v0.5.2
+  SIMPLEWAMP_REF: 4fd48db6d51737e59a7c01bee9844504edce06be
 
 jobs:
   build-and-test:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
